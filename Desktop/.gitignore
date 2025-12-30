@@ -1,0 +1,8 @@
+__pycache__/
+in/
+out/
+old/
+*.exe
+config.ini
+metadata.csv
+metadata.docx

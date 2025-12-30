@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Руководство пользователя: AI Image Tool & Plugin</title>
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --card-bg: #18181b;
+            --text-main: #ffffff;
+            --text-sec: #a1a1aa;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --border: #27272a;
+            --code-bg: #27272a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--text-main);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--text-sec);
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #e4e4e7;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step {
+            margin-bottom: 25px;
+        }
+
+        .note {
+            background-color: rgba(79, 70, 229, 0.1);
+            border: 1px solid var(--accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>AI Image Tool Pro &amp; Plugin</h1>
+        <div class="subtitle">Полная документация и инструкция по использованию комплекса инструментов.</div>
+
+        <div class="card">
+            <h3>🚀 Обзор комплекса</h3>
+            <p>Этот программный комплекс состоит из двух частей, которые работают в связке для полной автоматизации
+                работы с изображениями для сайтов (в частности WordPress):</p>
+            <ol>
+                <li><strong>AI Image Tool Pro (Desktop):</strong> Программа для Windows. Занимается обработкой
+                    изображений (ресайз, конвертация) и генерацией умных SEO-метаданных (Alt, Title, Description) с
+                    помощью нейросетей (Claude, Grok, GPT, Gemini).</li>
+                <li><strong>WordPress Meta Filler (Browser Plugin):</strong> Расширение для браузера. Берет файл с
+                    метаданными, сгенерированный программой, и автоматически заполняет поля изображений в
+                    медиабиблиотеке WordPress.</li>
+            </ol>
+        </div>
+
+        <h2>Часть 1: Программа AI Image Tool Pro</h2>
+
+        <div class="card">
+            <h3>Установка и Запуск</h3>
+            <p>Программа не требует сложной установки. Все необходимые файлы уже находятся в вашей папке.</p>
+            <ul>
+                <li>Запустите файл <code>main.py</code> (требуется установленный Python).</li>
+                <li>При первом запуске программа создаст папки <code>in</code> (для входящих фото) и <code>out</code>
+                    (для готовых).</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Основные Функции (Вкладки)</h3>
+
+            <h4>1. Конвертация (Convert)</h4>
+            <p>Пакетная обработка изображений из папки <code>in</code>. Результат сохраняется в <code>out</code>.
+                Выберите нужный режим:</p>
+            <ul>
+                <li><strong>Full HD (1920px):</strong> Стандарт для веба.</li>
+                <li><strong>Laptop (1366px) / Tablet (768px) / Mobile (375px):</strong> Оптимизация под устройства.</li>
+                <li><strong>Original:</strong> Только конвертация в WebP без изменения размера.</li>
+                <li><strong>Headers:</strong> Создает версии Desktop (1920) и Mobile (800) в JPG.</li>
+                <li><strong>Claude (640x480):</strong> Уменьшение для экономии токенов при отправке в AI.</li>
+            </ul>
+
+            <h4>2. SEO & AI (Главная функция)</h4>
+            <p>Генерация описаний для картинок с помощью нейросетей.</p>
+            <ul>
+                <li><strong>Источник:</strong>
+                    <br><em>Авто-коллаж:</em> берет все фото из папки <code>in</code>, склеивает во временный коллаж и
+                    отправляет в AI.
+                    <br><em>Файл из 'out':</em> если у вас уже есть готовый коллаж.
+                </li>
+                <li><strong>Провайдер и Модель:</strong> Выберите, через какой AI работать (Claude, Grok, ChatGPT,
+                    Gemini).</li>
+                <li><strong>Составные части:</strong> Отметьте, что генерировать (Title, Description, Alt).</li>
+                <li><strong>Контекст:</strong> Вставьте текст вашей статьи, чтобы AI понимал, о чем идет речь, и делал
+                    релевантные подписи.</li>
+            </ul>
+
+            <h4>3. Инструменты (Tools)</h4>
+            <ul>
+                <li><strong>Коллаж:</strong> Склеить все фото из папки <code>in</code> в одну длинную ленту (удобно для
+                    проверки).</li>
+                <li><strong>Транслит:</strong> Переименовать файлы с кириллицы на латиницу (<code>фото.jpg</code> ->
+                    <code>photo.jpg</code>). Важно для WordPress!
+                </li>
+                <li><strong>Пакетное переименование:</strong> Задать всем файлам имя по шаблону (например,
+                    <code>Dubai_trip_1.webp</code>, <code>Dubai_trip_2.webp</code>).
+                </li>
+            </ul>
+
+            <h4>4. VPN (Для доступа к AI)</h4>
+            <p>Если провайдеры (Claude/OpenAI) заблокированы, используйте встроенный клиент XRay.</p>
+            <ul>
+                <li>Укажите путь к <code>xray.exe</code> (в папке <code>Xray-windows-64</code>).</li>
+                <li>Укажите путь к вашему <code>config.json</code> (VLESS/VMess конфиг).</li>
+                <li>Поставьте галочку "Использовать VPN".</li>
+                <li>или заранее включите свой VPN</li>
+            </ul>
+        </div>
+
+        <h2>Часть 2: Браузерный Плагин</h2>
+
+        <div class="card">
+            <h3>Установка Плагина</h3>
+            <p>Плагин находится в папке <code>Plugin for google browser</code>. Это "распакованное расширение".</p>
+            <ol>
+                <li>Откройте браузер (Chrome, Edge, Яндекс).</li>
+                <li>Перейдите в управление расширениями (введите в адресную строку <code>chrome://extensions/</code>).
+                </li>
+                <li>Включите <strong>"Режим разработчика"</strong> (обычно переключатель в углу).</li>
+                <li>Нажмите кнопку <strong>"Загрузить распакованное расширение"</strong>.</li>
+                <li>Выберите папку <code>Plugin for google browser</code>.</li>
+            </ol>
+
+            <h4>Mozilla Firefox</h4>
+            <ol>
+                <li>Откройте Firefox и введите <code>about:debugging#/runtime/this-firefox</code>.</li>
+                <li>Нажмите <strong>"Загрузить временное дополнение"</strong>.</li>
+                <li>Перейдите в папку <code>Plugin for mozilla browser</code> и выберите файл
+                    <strong>manifest.json</strong>.</li>
+            </ol>
+        </div>
+
+        <h2>🏁 Пошаговая Инструкция (Workflow)</h2>
+        <div class="card">
+            <p>Как быстро обработать статью и загрузить на сайт:</p>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Подготовка файлов</strong>
+                <p>Скопируйте исходные фото в папку <code>in</code> программы. Зайдите в "Инструменты" -> Нажмите
+                    <strong>"Транслит"</strong> (чтобы имена стали английскими). Если нужно, используйте
+                    "Переименование" для порядка.
+                </p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Генерация Метаданных (AI)</strong>
+                <p>Перейдите во вкладку <strong>SEO & AI</strong>.</p>
+                <ul>
+                    <li>Источник: <strong>Авто-коллаж</strong>.</li>
+                    <li>Формат вывода: <strong>CSV</strong> (это важно для плагина!).</li>
+                    <li>Вставьте текст статьи в поле "Контекст".</li>
+                    <li>Нажмите <strong>🚀 ЗАПУСТИТЬ ГЕНЕРАЦИЮ</strong>.</li>
+                </ul>
+                <p>После завершения в папке с программой появится файл <code>metadata.csv</code>.</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Конвертация (Опционально)</strong>
+                <p>Если вам нужно оптимизировать фото, зайдите во вкладку "Конвертация" и выберите <strong>Full
+                        HD</strong> (или другой режим). Готовые оптимизированные фото появятся в папке <code>out</code>.
+                </p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Загрузка в WordPress</strong>
+                <p>Зайдите в админку своего сайта -> Медиафайлы. Загрузите туда <strong>те же файлы</strong>, которые
+                    были в папке <code>in</code> (или <code>out</code>, главное — чтобы имена файлов остались теми же,
+                    что и при генерации CSV).</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Авто-заполнение метаданных</strong>
+                <ul>
+                    <li>Находясь в библиотеке WordPress, откройте любое фото.</li>
+                    <li>Нажмите на иконку плагина в браузере.</li>
+                    <li>Нажмите "Выберите файл" и укажите сгенерированный <code>metadata.csv</code>.</li>
+                    <li>Нажмите кнопку <strong>Автозаполнение</strong>.</li>
+                </ul>
+                <p>Плагин начнет перелистывать фото. Если имя файла в WordPress совпадает с именем в CSV, он
+                    автоматически заполнит поля "Атрибут Alt", "Заголовок" и "Описание".</p>
+            </div>
+
+            <div class="note">
+                <strong>Важно:</strong> Плагин ищет совпадение именно по <em>имени файла</em> (например,
+                <code>img_01.jpg</code>). Поэтому не переименовывайте файлы вручную ПОСЛЕ генерации CSV, иначе связь
+                потеряется.
+            </div>
+        </div>
+
+        <div class="card">
+            <p style="text-align: center; color: var(--text-sec); font-size: 0.9em;">
+                Generated by Antigravity Agent • 2025
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>

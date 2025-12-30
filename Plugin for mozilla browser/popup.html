@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordPress Image Meta Filler</title>
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .tab-link {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .tab-link a {
+            color: #007cba;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .tab-link a:hover {
+            text-decoration: underline;
+        }
+
+        .file-section {
+            margin-bottom: 15px;
+        }
+
+        .current-file {
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .current-file.loaded {
+            background: #e8f5e8;
+            border: 1px solid #4CAF50;
+        }
+
+        button {
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        button:hover {
+            background: #005a87;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        #error {
+            color: red;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        input[type="file"] {
+            margin: 8px 0;
+            width: 100%;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .status {
+            font-size: 12px;
+            margin-top: 10px;
+            color: #666;
+        }
+
+        .help-section {
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .help-section summary {
+            padding: 8px 12px;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .help-section summary:hover {
+            background: #e0e0e0;
+        }
+
+        .help-content {
+            padding: 12px;
+            font-size: 11px;
+            line-height: 1.4;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .prompt-text {
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 3px;
+            margin: 8px 0;
+            font-family: monospace;
+            font-size: 10px;
+            line-height: 1.3;
+            width: 100%;
+            height: 150px;
+            resize: vertical;
+            border: 1px solid #ddd;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            font-size: 11px;
+            padding: 4px 8px;
+            margin-top: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        code {
+            background: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 2px;
+            font-family: monospace;
+            font-size: 10px;
+        }
+
+        .auto-status {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+        .progress-info {
+            line-height: 1.4;
+        }
+
+        #stopAutoFillBtn:hover {
+            background: #c82333 !important;
+        }
+
+        #autoFillBtn {
+            background: #28a745;
+        }
+
+        #autoFillBtn:hover {
+            background: #218838;
+        }
+
+        #autoFillBtn:disabled {
+            background: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tab-link">
+        <a href="#" id="openInTab">Открыть в отдельной вкладке ↗</a>
+    </div>
+    <div class="file-section">
+        <label for="csvFile">Выберите CSV файл:</label>
+        <input type="file" id="csvFile" accept=".csv">
+
+        <div id="currentFile" class="current-file" style="display: none;">
+            <strong>Загруженный файл:</strong><br>
+            <span id="fileName"></span>
+        </div>
+
+        <div id="error"></div>
+    </div>
+
+    <div class="button-group">
+        <button id="fillBtn">Заполнить</button>
+        <button id="clearBtn">Очистить поля</button>
+        <button id="autoFillBtn" style="display: none;">Автозаполнение</button>
+        <button id="stopAutoFillBtn" style="display: none; background: #dc3545;">Стоп</button>
+        <button id="reloadBtn" style="display: none;">Перезагрузить файл</button>
+        <button id="removeBtn" style="display: none;">Удалить файл</button>
+    </div>
+
+    <div id="autoStatus" class="auto-status" style="display: none;">
+        <div class="progress-info">
+            <span id="currentImage">Изображение: -</span><br>
+            <span id="processedCount">Обработано: 0</span><br>
+            <span id="autoDelay">Задержка: <input type="number" id="delayInput" value="2" min="1" max="10"
+                    style="width: 40px;"> сек</span>
+        </div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <details class="help-section">
+        <summary>Инструкция для ChatGPT/Claude</summary>
+        <div class="help-content">
+            <p><strong>Промпт для генерации CSV:</strong></p>
+            <textarea class="prompt-text"
+                readonly>You are a professional copywriter and SEO specialist for tourism content. Generate metadata for images based on provided details about a tourist attraction. All text must be generated in Russian. Follow these instructions:
+1. **Input**:
+   * Attraction name: [ATTRACTION_NAME]
+   * Description: [BRIEF_DESCRIPTION_OF_ATTRACTION]
+   * Image context: [SPECIFIC_IMAGE_DETAILS, e.g., "sunset over a mountain lake"]
+   * Location: [LOCATION]
+   * Season: [SEASON, e.g., summer, winter]
+   * Local names or landmarks: [LOCAL_NAMES_OR_LANDMARKS]
+2. **Output**: Create a CSV file with the following structure for each image:
+   * **File Name**: Exact filename with extension (e.g., "image.jpg").
+   * **Title**: Catchy, descriptive title in Russian for display, tied to the attraction.
+   * **Description**: Detailed, SEO-optimized description in Russian of the image content.
+   * **Alt Attribute**: SEO-optimized description in Russian (up to 125 characters) reflecting the image content and context.
+3. **Requirements**:
+   * All text (alt attribute, title, description) must be in Russian.
+   * Use active verbs and avoid clichés.
+   * Incorporate local names and seasonal context.
+   * Balance SEO optimization with natural, engaging text.
+   * Include specific details to reflect authenticity (as if written by someone familiar with the place).
+   * Allow slight stylistic flair for a human touch.
+   * Ensure UTF-8 encoding, no quotes, single comma separators in CSV.
+4. **Example Output** (CSV format): image.jpg,Панорамный вид на озеро Байкал на закате,Озеро Байкал переливается под ярким закатом, окруженное сибирскими горами летом,Сияние заката над Байкалом
+5. **Constraints**:
+   * Alt text must be concise (≤125 characters).
+   * Descriptions should be vivid, unique, and tied to the attraction's context.
+   * Avoid generic terms like "фото" or "изображение" in alt text.
+Generate the CSV content based on the provided input, ensuring all fields are filled accurately and creatively in Russian.</textarea>
+            <button id="copyPrompt" class="copy-btn">Копировать промпт</button>
+        </div>
+    </details>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
